@@ -70,9 +70,9 @@ export default function GreenLaneLandingPage() {
   const [chatMessages, setChatMessages] = useState<Array<{ sender: 'user' | 'ai'; text: string; tag?: string; isHtml?: boolean }>>([
     {
       sender: 'ai',
-      text: 'Hi! I’m <strong>Luna</strong>, synced with <strong>Max’s (Golden Retriever, 29 kg)</strong> health profile. I monitor symptoms, calculate diet portions, and alert your vet when needed. Tap a scenario below to test my triage capabilities:',
+      text: 'Hi! I’m <strong>GreenLane AI</strong>, synced with <strong>Luna’s (Golden Retriever · 3 years)</strong> health profile. I monitor symptoms, calculate diet portions, and alert your vet when needed. Tap a scenario below to test my triage capabilities:',
       isHtml: true,
-      tag: 'Luna AI'
+      tag: 'GreenLane AI'
     }
   ]);
   const [chatInput, setChatInput] = useState('');
@@ -219,9 +219,9 @@ export default function GreenLaneLandingPage() {
   const handleResetChat = () => {
     setChatMessages([{
       sender: 'ai',
-      text: 'Hi! I’m <strong>Luna</strong>, synced with <strong>Max’s (Golden Retriever, 29 kg)</strong> health profile. I monitor symptoms, calculate diet portions, and alert your vet when needed. Tap a scenario below to test my triage capabilities:',
+      text: 'Hi! I’m <strong>GreenLane AI</strong>, synced with <strong>Luna’s (Golden Retriever · 3 years)</strong> health profile. I monitor symptoms, calculate diet portions, and alert your vet when needed. Tap a scenario below to test my triage capabilities:',
       isHtml: true,
-      tag: 'Luna AI'
+      tag: 'GreenLane AI'
     }]);
   };
 
@@ -519,10 +519,8 @@ export default function GreenLaneLandingPage() {
               {/* Dynamic Headline */}
               {currentAudience === 'parent' ? (
                 <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.55rem] leading-[1.12] tracking-tight text-[#0F172A] transition-all duration-300">
-                  One AI-Powered<br />
-                  Health Ecosystem<br />
-                  for{' '}
-                  <span className="bg-gradient-to-r from-amber-500 via-amber-500 to-violet-600 bg-clip-text text-transparent">Every Pet</span>
+                  Healthier Pets.<br />
+                  <span className="bg-gradient-to-r from-amber-500 via-amber-500 to-violet-600 bg-clip-text text-transparent">Happier Lives.</span>
                 </h1>
               ) : (
                 <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.55rem] leading-[1.12] tracking-tight text-[#0F172A] transition-all duration-300">
@@ -535,7 +533,7 @@ export default function GreenLaneLandingPage() {
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
                 {currentAudience === 'parent'
-                  ? '24/7 AI symptom triage, smart health and vaccine reminders, and connected clinic & pet-service workflows—giving pet parents calm confidence and every pet proactive, intelligent care.'
+                  ? 'GreenLane Pet is the AI platform that connects pet owners, veterinarians and care teams — making pet healthcare smarter, simpler and more proactive.'
                   : 'AI-generated pre-visit clinical briefs, automated appointment reminders, and connected care workflows that reduce front-desk admin by 40% while keeping licensed vets in full clinical control.'}
               </p>
 
@@ -548,7 +546,7 @@ export default function GreenLaneLandingPage() {
                   }}
                   className="inline-flex items-center gap-2.5 bg-violet-900 hover:bg-violet-800 text-white font-semibold px-6 py-3.5 rounded-full shadow-lg shadow-violet-900/20 hover:shadow-xl transition-all active:scale-95"
                 >
-                  <span>{currentAudience === 'parent' ? 'Try 24/7 AI Assistant' : 'Book Clinic AI Demo'}</span>
+                  <span>{currentAudience === 'parent' ? 'Book a Demo →' : 'Book Clinic AI Demo'}</span>
                   <ArrowRight className="w-4 h-4 text-amber-400" />
                 </button>
 
@@ -558,40 +556,44 @@ export default function GreenLaneLandingPage() {
                       setCurrentAudience('parent');
                       document.getElementById('ai-assistant')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     } else {
-                      setCurrentAudience('clinic');
-                      document.getElementById('workflow')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      document.getElementById('ai-features')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                   }}
                   className="inline-flex items-center gap-2.5 bg-amber-50 hover:bg-amber-100 text-amber-950 font-semibold px-6 py-3.5 rounded-full border border-amber-300/80 shadow-2xs transition-all active:scale-95"
                 >
                   <Stethoscope className="w-4 h-4 text-amber-600" />
-                  <span>{currentAudience === 'parent' ? 'For Clinics & Partners' : 'For Pet Parents'}</span>
+                  <span>Learn More</span>
                 </button>
               </div>
 
               {/* Trust Metrics */}
-              <div className="pt-3 flex flex-nowrap items-center justify-start gap-2.5 sm:gap-3.5 text-xs sm:text-[15px] lg:text-[16px] text-slate-600 border-t border-slate-200/60 font-medium whitespace-nowrap overflow-hidden -ml-0.5">
+              <div className="pt-3 flex flex-nowrap items-center justify-start gap-2.5 sm:gap-3.5 text-xs sm:text-[14px] lg:text-[15px] text-slate-600 border-t border-slate-200/60 font-medium whitespace-nowrap overflow-hidden -ml-0.5">
                 {currentAudience === 'parent' ? (
                   <>
                     <div className="flex items-center gap-1.5 shrink-0">
                       <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-violet-600 shrink-0" />
-                      <span>AI Supports—Never Replaces Vets</span>
+                      <span>AI-Powered Health Assistant</span>
                     </div>
                     <span className="text-slate-300 shrink-0">·</span>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <BellRing className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 shrink-0" />
-                      <span>Day-1 AI Health &amp; Vaccine Sync</span>
+                      <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 shrink-0" />
+                      <span>Secure &amp; GDPR Compliant</span>
                     </div>
                   </>
                 ) : (
                   <>
                     <div className="flex items-center gap-1.5 shrink-0">
                       <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-violet-600 shrink-0" />
-                      <span>AI Pre-Visit Clinical Briefs</span>
+                      <span>Smarter Workflows</span>
                     </div>
                     <span className="text-slate-300 shrink-0">·</span>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <BellRing className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 shrink-0" />
+                      <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 shrink-0" />
+                      <span>Secure &amp; GDPR Compliant</span>
+                    </div>
+                    <span className="text-slate-300 shrink-0">·</span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <BellRing className="w-4 h-4 sm:w-5 sm:h-5 text-violet-600 shrink-0" />
                       <span>-40% Front-Desk Admin Load</span>
                     </div>
                   </>
@@ -811,7 +813,7 @@ export default function GreenLaneLandingPage() {
                     Scope Clarity · Day-One AI Core vs. Connected AI Ecosystem
                   </p>
                   <p className="text-sm sm:text-base lg:text-[17px] text-slate-700 mt-1 leading-relaxed">
-                    Day-One AI Core powers real-time triage, preventative health reminders &amp; clinic intake immediately; Connected AI Ecosystem links specialized care, smart hardware &amp; trusted partners.
+                    Day-One AI Core powers real-time triage, preventative health reminders &amp; clinic intake immediately, Connected AI Ecosystem links specialized care, smart hardware &amp; trusted partners.
                   </p>
                 </div>
 
@@ -982,16 +984,16 @@ export default function GreenLaneLandingPage() {
             <div className="lg:col-span-4 space-y-5">
               <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-widest uppercase text-amber-700">
                 <span className="w-6 h-0.5 bg-amber-500 rounded-full"></span>
-                <span>AI PET ASSISTANT &amp; CLINICAL CO-PILOT</span>
+                <span>AI PET HEALTH ASSISTANT</span>
               </div>
 
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[40px] text-[#0F172A] leading-tight">
-                Your Pet’s<br />
-                <span className="text-violet-950">24/7 AI Health Companion</span>
+                Personalised care,<br />
+                <span className="text-violet-950">24/7.</span>
               </h2>
 
               <p className="text-slate-700 text-base lg:text-[18px] leading-relaxed">
-                Get instant emergency triage with veterinary guardrails, orchestrate multi-service care schedules, and compare prescription nutrition—all through a single proactive AI conversation.
+                Our AI assistant helps pet owners with instant advice, health insights, appointment booking and more — anytime, anywhere.
               </p>
 
               <div className="space-y-3 pt-1">
@@ -1081,7 +1083,7 @@ export default function GreenLaneLandingPage() {
                     <div className="flex items-center justify-between bg-white border border-violet-200/70 rounded-full px-3 py-1 text-[10px]">
                       <span className="font-bold text-[#0F172A] flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                        Max · Golden Retriever, 3y (29 kg)
+                        Luna · Golden Retriever · 3 years
                       </span>
                       <span className="text-violet-700 font-semibold">Synced</span>
                     </div>
@@ -1256,66 +1258,69 @@ export default function GreenLaneLandingPage() {
       <section id="ai-features" className="pt-8 sm:pt-12 pb-8 sm:pb-10 bg-white border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8 sm:mb-10">
-            <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-amber-700">BALANCED FOR BOTH SIDES</span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[40px] text-[#9333EA] mt-2">
-              Built for Pet Parents &amp; Veterinary Teams
+            <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-amber-700">THE GREENLANE PET PLATFORM</span>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[40px] text-[#0F172A] mt-2">
+              A Connected Ecosystem for Pet Health and Wellbeing
             </h2>
+            <p className="text-slate-600 text-base sm:text-lg max-w-3xl mt-3 leading-relaxed">
+              From everyday care to advanced treatment, GreenLane Pet brings together AI, veterinary expertise and digital tools — all in one intelligent platform.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             <div className="rounded-xl bg-white border-2 border-slate-300 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-md hover:border-violet-400 transition-all">
               <div className="flex items-center">
                 <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-900 text-amber-300">
-                  Pet Parents · Day-One AI
+                  AI Health Assistant
                 </span>
               </div>
               <h3 className="font-display font-bold text-base sm:text-lg text-[#0F172A] mt-1.5 mb-0 leading-tight">
                 24/7 AI Health &amp; Triage
               </h3>
               <p className="text-sm sm:text-[15px] text-slate-600 leading-normal mt-1 mb-0">
-                Instant symptom checks, personalized diet calculations, and automatic booster alerts with clear emergency guardrails.
+                Get instant answers, care advice and personalised recommendations with clear veterinary guardrails.
               </p>
             </div>
 
             <div className="rounded-xl bg-white border-2 border-slate-300 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-md hover:border-violet-400 transition-all">
               <div className="flex items-center">
                 <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-900 text-amber-300">
-                  Clinics · Day-One AI
+                  Messaging &amp; Booking
                 </span>
               </div>
               <h3 className="font-display font-bold text-base sm:text-lg text-[#0F172A] mt-1.5 mb-0 leading-tight">
-                AI Clinical Pre-Intake
+                Pet Messaging &amp; Visits
               </h3>
               <p className="text-sm sm:text-[15px] text-slate-600 leading-normal mt-1 mb-0">
-                Structured symptom summaries, timeline exports, and automated reminders that slash front-desk telephone load by 40%.
+                Secure chat with your vet, care team or clinic. Book, reschedule and manage appointments with ease.
               </p>
             </div>
 
             <div className="rounded-xl bg-white border-2 border-slate-300 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-md hover:border-violet-400 transition-all">
               <div className="flex items-center">
                 <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-900 text-amber-300">
-                  Ecosystem · Connected AI
+                  Care Continuity
                 </span>
               </div>
               <h3 className="font-display font-bold text-base sm:text-lg text-[#0F172A] mt-1.5 mb-0 leading-tight">
-                Smart Services &amp; Telemetry
+                Health Records &amp; Meds
               </h3>
               <p className="text-sm sm:text-[15px] text-slate-600 leading-normal mt-1 mb-0">
-                AI-orchestrated grooming, training, walking schedules, and live collar/feeder health telemetry consolidated in one feed.
+                Vaccinations, medical history, prescriptions and automated reminders for your pet&apos;s medication — all in one place.
               </p>
             </div>
 
             <div className="rounded-xl bg-white border-2 border-slate-300 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-md hover:border-violet-400 transition-all">
               <div className="flex items-center">
                 <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-900 text-amber-300">
-                  Partners · Connected AI
+                  Preventive Insights
                 </span>
               </div>
               <h3 className="font-display font-bold text-base sm:text-lg text-[#0F172A] mt-1.5 mb-0 leading-tight">
-                Precision Nutrition Sync
+                Health Insights &amp; Alerts
               </h3>
               <p className="text-sm sm:text-[15px] text-slate-600 leading-normal mt-1 mb-0">
-                Direct integration with veterinary prescription diets, pharmaceutical reminders, and verified animal welfare networks.
+                Track wellness, get alerts, stay ahead of potential issues, and sync directly with connected diet &amp; care partners.
               </p>
             </div>
           </div>
@@ -2188,27 +2193,29 @@ export default function GreenLaneLandingPage() {
               <div className="max-w-2xl space-y-4">
                 <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-widest uppercase text-violet-900 bg-white/85 px-3.5 py-1.5 rounded-full shadow-2xs">
                   <Sparkles className="w-4 h-4 text-amber-500" />
-                  <span>Start Free Today · Powered by GreenLane AI</span>
+                  <span>Better care Together · GreenLane Pet</span>
                 </span>
                 <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[40px] text-[#0F172A] leading-tight">
-                  One AI-Powered Ecosystem for Every Pet. One Calm Workflow for Care Teams.
+                  Join the Future of Pet Healthcare.
                 </h2>
                 <p className="text-base lg:text-[18px] text-slate-700 leading-relaxed">
-                  Join thousands of pet parents, veterinary clinics, and care specialists across Belgium, Bulgaria, India, and globally who trust GreenLane AI for smarter, proactive pet care.
+                  Be part of a smarter, healthier and more connected pet care ecosystem. From everyday care to advanced treatment, all in one intelligent platform.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <button
                     onClick={() => handleOpenDemoModal('parent')}
                     className="inline-flex items-center gap-2.5 bg-violet-900 hover:bg-violet-800 text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg shadow-violet-900/20 transition-all active:scale-95"
                   >
-                    <span>Try Free AI Triage</span>
+                    <span>Book a Demo →</span>
                     <ArrowRight className="w-4 h-4 text-amber-400" />
                   </button>
                   <button
-                    onClick={() => handleOpenDemoModal('clinic')}
+                    onClick={() => {
+                      document.getElementById('ai-features')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
                     className="inline-flex items-center gap-2 bg-white/90 hover:bg-white text-violet-950 font-bold text-sm sm:text-base px-6 py-3.5 rounded-full border border-violet-900/15 transition-all active:scale-95"
                   >
-                    <span>Book Clinic AI Demo</span>
+                    <span>Learn More</span>
                   </button>
                 </div>
               </div>
@@ -2251,7 +2258,10 @@ export default function GreenLaneLandingPage() {
               </a>
 
               <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-                AI platform for the connected healthcare ecosystem. Connecting patients, providers, workflows and intelligent systems to help healthcare organizations operate smarter.
+                GreenLane Pet — AI for Healthier Pets. Connecting pet owners, veterinarians and care teams to make pet healthcare smarter, simpler and more proactive.
+              </p>
+              <p className="text-xs text-slate-500 font-medium">
+                Part of GreenLane AI · A DigiMabble product
               </p>
             </div>
 
@@ -2345,7 +2355,7 @@ export default function GreenLaneLandingPage() {
           {/* Bottom Bar */}
           <div className="pt-6 text-center text-xs text-slate-500">
             <p className="m-0 mb-0">
-              2026 © Green Lane , All Rights Reserved | Designed by Digi Mabble
+              2026 © GreenLane Pet, All Rights Reserved | Part of GreenLane AI · A DigiMabble product
             </p>
           </div>
         </div>
