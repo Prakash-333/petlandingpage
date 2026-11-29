@@ -27,7 +27,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-sans antialiased bg-white text-[#0F172A] overflow-x-hidden" suppressHydrationWarning>
+      <body className="font-sans antialiased bg-white text-[#343B37] overflow-x-hidden" suppressHydrationWarning>
         <Providers>
           {children}
         </Providers>

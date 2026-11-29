@@ -4,8 +4,11 @@
   --font-outfit: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-plus-jakarta: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-inter: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --color-brand-primary: #9333EA;
-  --color-brand-accent: #F59E0B;
+  --color-brand-primary: #173F35;
+  --color-brand-accent: #D99A78;
+  --color-brand-secondary: #A8B9A1;
+  --color-brand-bg: #F6F2E9;
+  --color-brand-text: #343B37;
 }
 
 @theme inline {
@@ -13,70 +16,71 @@
   --font-display: 'Outfit', var(--font-outfit), system-ui, sans-serif;
   --font-heading: 'Outfit', var(--font-outfit), system-ui, sans-serif;
 
-  /* Brand Colors - Violet & Amber */
-  --color-primary: #9333EA;
-  --color-success: #A855F7;
-  --color-warning: #F59E0B;
-  --color-danger: #ed5050;
-  --color-accent: #FBBF24;
-  --color-dark: #0F172A;
-  --color-slateDark: #0F172A;
-  --color-cream: #FFFBF5;
+  /* Brand Colors - Premium & Calm */
+  --color-primary: #173F35;
+  --color-secondary: #A8B9A1;
+  --color-success: #173F35;
+  --color-warning: #D99A78;
+  --color-danger: #D9534F;
+  --color-accent: #D99A78;
+  --color-dark: #173F35;
+  --color-slateDark: #343B37;
+  --color-cream: #F6F2E9;
 
-  /* #9333EA Violet Palette (rgb(147, 51, 234)) */
-  --color-violet-50: #FAF5FF;
-  --color-violet-100: #F3E8FF;
-  --color-violet-200: #E9D5FF;
-  --color-violet-300: #D8B4FE;
-  --color-violet-400: #C084FC;
-  --color-violet-500: #A855F7;
-  --color-violet-600: #9333EA;
-  --color-violet-700: #7E22CE;
-  --color-violet-800: #6B21A8;
-  --color-violet-900: #7E22CE;
-  --color-violet-950: #581C87;
+  /* Deep Forest Green Palette (#173F35) mapped to violet utility scale */
+  --color-violet-50: #F2F6F4;
+  --color-violet-100: #E2ECE7;
+  --color-violet-200: #C5D9D0;
+  --color-violet-300: #9FBEB2;
+  --color-violet-400: #6E9C8D;
+  --color-violet-500: #427A6B;
+  --color-violet-600: #2A5A4D;
+  --color-violet-700: #21493E;
+  --color-violet-800: #173F35;
+  --color-violet-900: #173F35;
+  --color-violet-950: #0E2721;
 
-  /* Emerald Palette mapped to #9333EA palette for full ecosystem compatibility */
-  --color-emerald-50: #FAF5FF;
-  --color-emerald-100: #F3E8FF;
-  --color-emerald-200: #E9D5FF;
-  --color-emerald-300: #D8B4FE;
-  --color-emerald-400: #C084FC;
-  --color-emerald-500: #A855F7;
-  --color-emerald-600: #9333EA;
-  --color-emerald-700: #7E22CE;
-  --color-emerald-800: #6B21A8;
-  --color-emerald-900: #7E22CE;
-  --color-emerald-950: #581C87;
+  /* Muted Sage Palette (#A8B9A1) mapped to emerald utility scale */
+  --color-emerald-50: #F5F7F4;
+  --color-emerald-100: #E9EFE7;
+  --color-emerald-200: #D4E0D1;
+  --color-emerald-300: #BCCEB7;
+  --color-emerald-400: #A8B9A1;
+  --color-emerald-500: #879A7F;
+  --color-emerald-600: #6B7D64;
+  --color-emerald-700: #52604D;
+  --color-emerald-800: #3F4A3B;
+  --color-emerald-900: #2F382C;
+  --color-emerald-950: #1E241C;
 
-  /* Amber Palette */
-  --color-amber-50: #FFFBEB;
-  --color-amber-100: #FEF3C7;
-  --color-amber-200: #FDE68A;
-  --color-amber-300: #FCD34D;
-  --color-amber-400: #FBBF24;
-  --color-amber-500: #F59E0B;
-  --color-amber-600: #D97706;
-  --color-amber-700: #B45309;
-  --color-amber-800: #92400E;
-  --color-amber-900: #78350F;
-  --color-amber-950: #451A03;
+  /* Soft Terracotta Palette (#D99A78) mapped to amber utility scale */
+  --color-amber-50: #FAF4F0;
+  --color-amber-100: #F5E8E0;
+  --color-amber-200: #EBD0C1;
+  --color-amber-300: #E2B59D;
+  --color-amber-400: #D99A78;
+  --color-amber-500: #D99A78;
+  --color-amber-600: #C87F59;
+  --color-amber-700: #A8633F;
+  --color-amber-800: #874C2F;
+  --color-amber-900: #6B3B24;
+  --color-amber-950: #452314;
 
-  /* Shadows - Soft #9333EA Violet Ambient */
-  --shadow-soft: 0 10px 40px -10px rgba(147, 51, 234, 0.12);
-  --shadow-card: 0 20px 50px -12px rgba(147, 51, 234, 0.16);
-  --shadow-glow: 0 0 35px rgba(147, 51, 234, 0.28);
+  /* Shadows - Deep Forest Green Ambient */
+  --shadow-soft: 0 10px 40px -10px rgba(23, 63, 53, 0.08);
+  --shadow-card: 0 20px 50px -12px rgba(23, 63, 53, 0.12);
+  --shadow-glow: 0 0 35px rgba(23, 63, 53, 0.18);
 
   /* Gray scale */
-  --color-gray-100: #f6f9fc;
-  --color-gray-200: #edf1f5;
-  --color-gray-300: #e3e9ef;
-  --color-gray-400: #d7dde2;
-  --color-gray-500: #b4bbc3;
-  --color-gray-600: #858c97;
-  --color-gray-700: #576071;
-  --color-gray-800: #434a57;
-  --color-gray-900: #121519;
+  --color-gray-100: #F6F2E9;
+  --color-gray-200: #EBE5D8;
+  --color-gray-300: #DDD5C4;
+  --color-gray-400: #C5BCAB;
+  --color-gray-500: #8C8476;
+  --color-gray-600: #5E584E;
+  --color-gray-700: #433E37;
+  --color-gray-800: #343B37;
+  --color-gray-900: #173F35;
 
   /* Spacing & Radii */
   --radius-xl: 1.5rem;
@@ -84,10 +88,10 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #576071;
-  --heading-color: #121519;
-  --ar-box-shadow: 0 0.4375rem 1.25rem rgba(208, 208, 196, 0.32);
+  --background: #F6F2E9;
+  --foreground: #343B37;
+  --heading-color: #173F35;
+  --ar-box-shadow: 0 0.4375rem 1.25rem rgba(23, 63, 53, 0.08);
 
   /* Base AR Variables */
   --ar-body-font-family: var(--font-inter), system-ui, sans-serif;
@@ -97,7 +101,7 @@
   --ar-body-color: var(--foreground);
   --ar-body-text-align: left;
   --ar-body-bg: var(--background);
-  --ar-border-color: #e3e9ef;
+  --ar-border-color: #E2DDD4;
   --ar-border-width: 1px;
   --ar-heading-color: var(--heading-color);
 }
@@ -290,22 +294,19 @@ html {
 
 /* GreenLane Custom Utilities */
 .hero-gradient {
-  background: radial-gradient(circle at 75% 35%,
-      rgba(243, 232, 255, 0.75) 0%,
-      rgba(255, 251, 245, 0.85) 48%,
-      #ffffff 100%);
+  background: #FFFFFF;
 }
 
 .glass-node {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 12px 30px -6px rgba(147, 51, 234, 0.14);
+  border: 1px solid rgba(23, 63, 53, 0.08);
+  box-shadow: 0 12px 30px -6px rgba(23, 63, 53, 0.08);
 }
 
 .orbit-ring {
-  border: 1.5px dashed rgba(147, 51, 234, 0.35);
+  border: 1.5px dashed rgba(168, 185, 161, 0.45);
 }
 
 .chat-scroll::-webkit-scrollbar {
@@ -372,4 +373,19 @@ html {
 
 .animate-pulse-soft {
   animation: pulseSoft 3s ease-in-out infinite;
+}
+
+@keyframes liveDotBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.15;
+    transform: scale(0.75);
+  }
+}
+
+.animate-dot-blink {
+  animation: liveDotBlink 1.4s ease-in-out infinite;
 }
