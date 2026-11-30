@@ -1641,19 +1641,19 @@ export default function GreenLaneLandingPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-            {/* Tier 1 */}
-            <div className="rounded-3xl bg-[#FAF8F3] border-2 border-[#E2DDD4] hover:border-[#173F35] p-7 sm:p-8 shadow-card hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+            {/* Tier 1: GreenLane AI Plus (Sage Green Gradient) */}
+            <div className="rounded-3xl bg-gradient-to-b from-white to-[#EDF3EB] border-2 border-[#A8B9A1]/60 hover:border-[#173F35] p-7 sm:p-8 shadow-card hover:shadow-[0_16px_36px_-6px_rgba(23,63,53,0.18)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
               <div className="flex flex-col flex-1">
                 <div className="h-[185px] lg:h-[205px] flex flex-col justify-start">
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#173F35] bg-[#EDF3EB] px-3 py-1 rounded-full">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#173F35] bg-[#EDF3EB] border border-[#A8B9A1]/60 px-3 py-1 rounded-full">
                       For Pet Parents
                     </span>
                     <span className="text-xs font-semibold text-[#D99A78]">Free Base + Optional Pass</span>
                   </div>
 
-                  <h3 className="font-display font-extrabold text-2xl lg:text-[26px] text-[#173F35] leading-tight">GreenLane AI Plus</h3>
-                  <p className="text-xs sm:text-sm font-bold text-[#D99A78] mt-1">For Pet Parents &amp; Families</p>
+                  <h3 className="font-display font-extrabold text-2xl lg:text-[26px] text-black leading-tight">GreenLane AI Plus</h3>
+                  <p className="text-xs sm:text-sm font-bold text-[#173F35] mt-1">For Pet Parents &amp; Families</p>
                   <p className="text-sm lg:text-[15px] text-[#343B37] mt-2 leading-relaxed">
                     Free digital pet passport, vaccine reminders and AI triage with continuous health tracking, priority slots, and smart refills.
                   </p>
@@ -1661,26 +1661,26 @@ export default function GreenLaneLandingPage() {
 
                 <div className="mt-6 h-[56px] pb-3 border-b border-[#E2DDD4] flex flex-col justify-center">
                   <div className="flex items-baseline gap-2">
-                    <span className="font-display font-extrabold text-3xl sm:text-4xl text-[#173F35]">Free</span>
+                    <span className="font-display font-extrabold text-3xl sm:text-4xl text-black">Free</span>
                     <span className="text-xs font-semibold text-[#343B37]/70">/ base profile</span>
                   </div>
                 </div>
 
                 <ul className="mt-5 space-y-3.5 text-xs sm:text-sm lg:text-[15px] text-[#343B37] flex-1">
                   <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#173F35] text-[#D99A78] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <div className="w-5 h-5 rounded-full bg-[#173F35] text-[#EDF3EB] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Check className="w-3 h-3 stroke-[2.5]" />
                     </div>
                     <span>Unlimited pet profiles, digital health history &amp; automated vaccine reminders</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#173F35] text-[#D99A78] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <div className="w-5 h-5 rounded-full bg-[#173F35] text-[#EDF3EB] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Check className="w-3 h-3 stroke-[2.5]" />
                     </div>
                     <span>24/7 AI symptom triage, toxicity checker &amp; food safety assistant</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#173F35] text-[#D99A78] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <div className="w-5 h-5 rounded-full bg-[#173F35] text-[#EDF3EB] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Check className="w-3 h-3 stroke-[2.5]" />
                     </div>
                     <span>Plus: Priority clinic slot holding, multi-service bookings &amp; auto-refill delivery alerts</span>
@@ -1696,16 +1696,16 @@ export default function GreenLaneLandingPage() {
                     setDemoPlan('GreenLane AI Plus (Pet Parents)');
                     document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
-                  className="w-full py-3.5 px-6 rounded-full bg-[#FAF8F3] hover:bg-[#EDF3EB] active:scale-95 text-[#173F35] font-bold text-sm lg:text-base border border-[#E2DDD4] transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-6 rounded-full bg-white hover:bg-[#173F35] hover:text-white active:scale-95 text-[#173F35] font-bold text-sm lg:text-base border-2 border-[#173F35]/30 hover:border-[#173F35] transition-all flex items-center justify-center gap-2 shadow-xs"
                 >
                   <span>Start Free AI Pet Profile</span>
-                  <ArrowRight className="w-4 h-4 text-[#173F35]" />
+                  <ArrowRight className="w-4 h-4 text-[#173F35] group-hover:text-white" />
                 </button>
               </div>
             </div>
 
-            {/* Tier 2 */}
-            <div className="rounded-3xl bg-[#173F35] text-white border-2 border-[#D99A78] p-7 sm:p-8 shadow-card flex flex-col justify-between relative">
+            {/* Tier 2: Clinic AI Starter (Forest Green Gradient Featured) */}
+            <div className="rounded-3xl bg-gradient-to-b from-[#1C4B3F] to-[#12332B] text-white border-2 border-[#D99A78] p-7 sm:p-8 shadow-card hover:shadow-[0_16px_40px_-6px_rgba(23,63,53,0.35)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative">
               <div className="absolute -top-3.5 right-6 bg-[#D99A78] text-[#173F35] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
                 Most Popular for Clinics &amp; Studios
               </div>
@@ -1772,19 +1772,19 @@ export default function GreenLaneLandingPage() {
               </div>
             </div>
 
-            {/* Tier 3 */}
-            <div className="rounded-3xl bg-[#FAF8F3] border-2 border-[#E2DDD4] hover:border-[#173F35] p-7 sm:p-8 shadow-card hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+            {/* Tier 3: Practice AI Pro (Warm Terracotta Gradient) */}
+            <div className="rounded-3xl bg-gradient-to-b from-white to-[#F7E9E1] border-2 border-[#D99A78]/60 hover:border-[#D99A78] p-7 sm:p-8 shadow-card hover:shadow-[0_16px_36px_-6px_rgba(217,154,120,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
               <div className="flex flex-col flex-1">
                 <div className="h-[185px] lg:h-[205px] flex flex-col justify-start">
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#D99A78] bg-[#FAF4F0] px-3 py-1 rounded-full">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#173F35] bg-[#FAF4F0] border border-[#D99A78]/60 px-3 py-1 rounded-full">
                       Multi-Site &amp; Enterprise
                     </span>
-                    <span className="text-xs font-semibold text-[#173F35]">Custom Workflows</span>
+                    <span className="text-xs font-bold text-[#173F35]">Custom Workflows</span>
                   </div>
 
-                  <h3 className="font-display font-extrabold text-2xl lg:text-[26px] text-[#173F35] leading-tight">Practice AI Pro</h3>
-                  <p className="text-xs sm:text-sm font-bold text-[#173F35] mt-1">Multi-Location &amp; Hospital Networks</p>
+                  <h3 className="font-display font-extrabold text-2xl lg:text-[26px] text-black leading-tight">Practice AI Pro</h3>
+                  <p className="text-xs sm:text-sm font-bold text-[#C87F59] mt-1">Multi-Location &amp; Hospital Networks</p>
                   <p className="text-sm lg:text-[15px] text-[#343B37] mt-2 leading-relaxed">
                     For veterinary clinic groups, hospital networks, and pet brands requiring custom AI triage protocols and workflows.
                   </p>
@@ -1792,7 +1792,7 @@ export default function GreenLaneLandingPage() {
 
                 <div className="mt-6 h-[56px] pb-3 border-b border-[#E2DDD4] flex flex-col justify-center">
                   <div className="flex items-baseline gap-2">
-                    <span className="font-display font-extrabold text-3xl sm:text-4xl text-[#173F35]">
+                    <span className="font-display font-extrabold text-3xl sm:text-4xl text-black">
                       {isAnnual ? currentPricing.proAnnual : currentPricing.proMonthly}
                     </span>
                     <span className="text-xs sm:text-sm font-semibold text-[#343B37]/70">/ mo starting · billed annually</span>
@@ -1801,19 +1801,19 @@ export default function GreenLaneLandingPage() {
 
                 <ul className="mt-5 space-y-3.5 text-xs sm:text-sm lg:text-[15px] text-[#343B37] flex-1">
                   <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#173F35] text-[#D99A78] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <div className="w-5 h-5 rounded-full bg-[#D99A78] text-[#173F35] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Check className="w-3 h-3 stroke-[2.5]" />
                     </div>
                     <span>Custom AI triage protocols, brand nutrition engines &amp; multi-language packs</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#173F35] text-[#D99A78] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <div className="w-5 h-5 rounded-full bg-[#D99A78] text-[#173F35] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Check className="w-3 h-3 stroke-[2.5]" />
                     </div>
                     <span>Real-time PMS/CRM webhook integrations, EMR sync &amp; custom analytics streams</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#173F35] text-[#D99A78] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <div className="w-5 h-5 rounded-full bg-[#D99A78] text-[#173F35] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Check className="w-3 h-3 stroke-[2.5]" />
                     </div>
                     <span>Dedicated AI implementation engineer, staff training workshops &amp; 99.9% uptime SLA</span>
@@ -1829,7 +1829,7 @@ export default function GreenLaneLandingPage() {
                     setDemoPlan('Practice AI Pro (Multi-Location & Hospital Networks)');
                     document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
-                  className="w-full py-3.5 px-6 rounded-full bg-[#173F35] hover:bg-[#21493E] active:scale-95 text-white font-bold text-sm lg:text-base shadow-sm transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-6 rounded-full bg-[#173F35] hover:bg-[#21493E] active:scale-95 text-white font-bold text-sm lg:text-base shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2"
                 >
                   <span>Request Enterprise AI Onboarding</span>
                   <ArrowRight className="w-4 h-4 text-[#D99A78]" />
