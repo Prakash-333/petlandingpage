@@ -2238,8 +2238,8 @@ export default function GreenLaneLandingPage() {
       {/* 8. BOTTOM CTA BANNER */}
       <section className="pt-2 sm:pt-4 pb-12 lg:pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-2xl overflow-hidden bg-[#173F35] text-white border border-[#21493E] shadow-xl">
-            <svg className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-20" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-white to-[#EDF3EB] border-2 border-[#A8B9A1]/60 shadow-card">
+            <svg className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-45" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
               <g fill="#A8B9A1" opacity="0.3">
                 <rect x="860" y="90" width="28" height="160" rx="2"></rect>
                 <rect x="895" y="65" width="35" height="185" rx="2"></rect>
@@ -2248,8 +2248,8 @@ export default function GreenLaneLandingPage() {
                 <rect x="1018" y="85" width="30" height="165" rx="2"></rect>
                 <rect x="1055" y="110" width="36" height="140" rx="2"></rect>
               </g>
-              <path d="M0,250 Q320,170 650,235 T1200,180 L1200,320 L0,320 Z" fill="#21493E" opacity="0.6"></path>
-              <path d="M0,285 Q450,235 820,255 T1200,220 L1200,320 L0,320 Z" fill="#13342C" opacity="0.8"></path>
+              <path d="M0,250 Q320,170 650,235 T1200,180 L1200,320 L0,320 Z" fill="#D6EBD4" opacity="0.65"></path>
+              <path d="M0,285 Q450,235 820,255 T1200,220 L1200,320 L0,320 Z" fill="#E2EEE0" opacity="0.8"></path>
             </svg>
 
             <div className="relative z-10 px-6 py-12 sm:px-12 lg:px-16 lg:py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
@@ -2258,25 +2258,25 @@ export default function GreenLaneLandingPage() {
                   <PawPrint className="w-4 h-4 text-[#1E7B49] shrink-0" />
                   <span>Care that connects · GreenLane Pet</span>
                 </div>
-                <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[40px] text-white leading-tight">
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[40px] text-[#173F35] leading-tight">
                   Join the <span className="text-[#D99A78]">Future of Pet Healthcare.</span>
                 </h2>
-                <p className="text-base lg:text-[18px] text-[#FAF8F3]/90 leading-relaxed">
+                <p className="text-base lg:text-[18px] text-[#343B37] leading-relaxed max-w-xl">
                   Be part of a smarter, healthier and more connected pet care ecosystem. From everyday care to advanced treatment, all in one intelligent platform.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <button
                     onClick={() => handleOpenDemoModal('parent')}
-                    className="inline-flex items-center gap-2.5 bg-[#D99A78] hover:bg-[#C87F59] text-[#173F35] font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg shadow-black/25 hover:shadow-xl transition-all active:scale-95"
+                    className="inline-flex items-center gap-2.5 bg-[#173F35] hover:bg-[#21493E] text-white font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-md shadow-[#173F35]/20 hover:shadow-lg transition-all active:scale-95"
                   >
                     <span>Book a Demo</span>
-                    <ArrowRight className="w-4 h-4 text-[#173F35]" />
+                    <ArrowRight className="w-4 h-4 text-[#D99A78]" />
                   </button>
                   <button
                     onClick={() => {
                       document.getElementById('ai-features')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-[#FAF8F3] hover:text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-full border border-white/20 hover:border-white/40 transition-all active:scale-95"
+                    className="inline-flex items-center gap-2 bg-white hover:bg-[#EDF3EB] text-[#173F35] font-bold text-sm sm:text-base px-6 py-3.5 rounded-full border-2 border-[#173F35]/30 hover:border-[#173F35] shadow-xs transition-all active:scale-95"
                   >
                     <span>Learn More</span>
                   </button>
@@ -2285,16 +2285,16 @@ export default function GreenLaneLandingPage() {
 
               {/* Silhouette */}
               <div className="self-end md:self-center shrink-0 pr-2 sm:pr-8">
-                <svg className="w-48 sm:w-60 h-auto text-[#A8B9A1]" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Person walking dog silhouette">
-                  <circle cx="35" cy="108" r="16" fill="#A8B9A1" opacity="0.35"></circle>
-                  <rect x="33" y="120" width="4" height="18" fill="#A8B9A1" opacity="0.4"></rect>
+                <svg className="w-48 sm:w-60 h-auto" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Person walking dog silhouette">
+                  <circle cx="35" cy="108" r="16" fill="#A8B9A1" opacity="0.3"></circle>
+                  <rect x="33" y="120" width="4" height="18" fill="#A8B9A1" opacity="0.35"></rect>
                   <circle cx="232" cy="102" r="18" fill="#A8B9A1" opacity="0.3"></circle>
-                  <rect x="230" y="116" width="4" height="22" fill="#A8B9A1" opacity="0.4"></rect>
+                  <rect x="230" y="116" width="4" height="22" fill="#A8B9A1" opacity="0.35"></rect>
                   <circle cx="105" cy="34" r="10" fill="#D99A78"></circle>
-                  <path d="M97 48 C97 45, 114 45, 116 50 L124 76 L136 88 C138 90, 135 93, 132 91 L117 79 L114 96 L124 134 C125 137, 120 138, 118 135 L107 102 L95 135 C94 138, 89 137, 90 134 L100 92 L96 66 L87 82 C85 85, 81 83, 83 80 L94 52 Z" fill="#D99A78"></path>
-                  <path d="M135 89 Q158 106 177 104" stroke="#D99A78" strokeWidth="2" strokeLinecap="round"></path>
-                  <path d="M174 103 C176 96, 183 94, 187 98 L192 103 L210 103 C215 103, 219 100, 222 96 C224 94, 226 96, 224 99 C221 104, 218 107, 215 109 L218 133 C218 135, 214 136, 213 133 L209 116 L193 116 L189 133 C188 136, 184 135, 185 132 L188 113 L181 109 C176 109, 173 106, 174 103 Z" fill="#A8B9A1"></path>
-                  <path d="M179 97 L175 104 L181 103 Z" fill="#A8B9A1"></path>
+                  <path d="M97 48 C97 45, 114 45, 116 50 L124 76 L136 88 C138 90, 135 93, 132 91 L117 79 L114 96 L124 134 C125 137, 120 138, 118 135 L107 102 L95 135 C94 138, 89 137, 90 134 L100 92 L96 66 L87 82 C85 85, 81 83, 83 80 L94 52 Z" fill="#173F35"></path>
+                  <path d="M135 89 Q158 106 177 104" stroke="#D99A78" strokeWidth="2.5" strokeLinecap="round"></path>
+                  <path d="M174 103 C176 96, 183 94, 187 98 L192 103 L210 103 C215 103, 219 100, 222 96 C224 94, 226 96, 224 99 C221 104, 218 107, 215 109 L218 133 C218 135, 214 136, 213 133 L209 116 L193 116 L189 133 C188 136, 184 135, 185 132 L188 113 L181 109 C176 109, 173 106, 174 103 Z" fill="#173F35"></path>
+                  <path d="M179 97 L175 104 L181 103 Z" fill="#173F35"></path>
                 </svg>
               </div>
             </div>
