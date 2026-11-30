@@ -38,6 +38,7 @@ import {
   Globe,
   CheckCircle2,
   Check,
+  Activity,
   Coins,
   Terminal,
   X,
@@ -144,13 +145,13 @@ export default function GreenLaneLandingPage() {
   // Data definitions
   const pillarsData = [
     { id: 'healthcare', name: 'Healthcare', scope: 'day_one', scopeLabel: 'Day-One Core', icon: Stethoscope, color: 'text-[#173F35] bg-[#EDF3EB] border-[#A8B9A1]/60', title: 'AI Predictive Healthcare & Triage', badge: '24/7 AI Clinical Sync', desc: '24/7 AI symptom checker with red-flag emergency detection, automated vaccination alerts, and clinician-ready pre-visit summaries.' },
-    { id: 'grooming', name: 'Grooming', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: Scissors, color: 'text-[#D99A78] bg-[#FAF4F0] border-[#D99A78]/50', title: 'AI Coat Health & Smart Grooming Match', badge: 'Ecosystem AI Service', desc: 'AI coat and skin analysis that predicts grooming intervals by breed and season, automatically booking with verified partner groomers.' },
-    { id: 'walking', name: 'Walking', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: PawPrint, color: 'text-[#D99A78] bg-[#FAF4F0] border-[#D99A78]/50', title: 'AI Activity Tracking & Walker Dispatch', badge: 'Ecosystem AI Service', desc: 'AI-calculated daily exercise targets based on breed, age, and weight, linked with verified local dog walkers and live GPS tracking.' },
-    { id: 'training', name: 'Training', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: Award, color: 'text-[#D99A78] bg-[#FAF4F0] border-[#D99A78]/50', title: 'AI Behavioral Coach & Training Routines', badge: 'Ecosystem AI Care', desc: 'Personalized, step-by-step obedience and behavior modification plans tailored by AI to your pet’s specific breed traits and age milestones.' },
-    { id: 'boarding', name: 'Boarding', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: Home, color: 'text-[#D99A78] bg-[#FAF4F0] border-[#D99A78]/50', title: 'AI Care Handover & Verified Boarding', badge: 'Ecosystem AI Service', desc: 'Generates an instant, comprehensive AI care brief (exact feeding portions, medications, emergency vet contacts) for trusted boarding hosts.' },
+    { id: 'grooming', name: 'Grooming', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: Scissors, color: 'text-[#C87F59] bg-[#FAF4F0] border-[#D99A78]/60', title: 'AI Coat Health & Smart Grooming Match', badge: 'Ecosystem AI Service', desc: 'AI coat and skin analysis that predicts grooming intervals by breed and season, automatically booking with verified partner groomers.' },
+    { id: 'walking', name: 'Walking', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: PawPrint, color: 'text-[#C87F59] bg-[#FAF4F0] border-[#D99A78]/60', title: 'AI Activity Tracking & Walker Dispatch', badge: 'Ecosystem AI Service', desc: 'AI-calculated daily exercise targets based on breed, age, and weight, linked with verified local dog walkers and live GPS tracking.' },
+    { id: 'training', name: 'Training', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: Award, color: 'text-[#C87F59] bg-[#FAF4F0] border-[#D99A78]/60', title: 'AI Behavioral Coach & Training Routines', badge: 'Ecosystem AI Care', desc: 'Personalized, step-by-step obedience and behavior modification plans tailored by AI to your pet’s specific breed traits and age milestones.' },
+    { id: 'boarding', name: 'Boarding', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: Home, color: 'text-[#C87F59] bg-[#FAF4F0] border-[#D99A78]/60', title: 'AI Care Handover & Verified Boarding', badge: 'Ecosystem AI Service', desc: 'Generates an instant, comprehensive AI care brief (exact feeding portions, medications, emergency vet contacts) for trusted boarding hosts.' },
     { id: 'nutrition', name: 'Nutrition', scope: 'day_one', scopeLabel: 'Day-One Core', icon: Utensils, color: 'text-[#173F35] bg-[#EDF3EB] border-[#A8B9A1]/60', title: 'Precision AI Nutrition & Calorie Calculator', badge: 'Day-1 Guidance + Partners', desc: 'Calculates exact daily calorie requirements, flags food allergies and ingredient sensitivities, and compares vet-approved therapeutic diets.' },
-    { id: 'products', name: 'Products', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: ShoppingBag, color: 'text-[#D99A78] bg-[#FAF4F0] border-[#D99A78]/50', title: 'AI-Curated Essentials & Smart Refills', badge: 'Connected AI Brands', desc: 'AI predicts when food, flea/tick preventatives, and prescription supplements run low, ordering vet-approved refills before you run out.' },
-    { id: 'community', name: 'Community', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: Users, color: 'text-[#D99A78] bg-[#FAF4F0] border-[#D99A78]/50', title: 'AI Lost-Pet Radar & Community Health Circles', badge: 'Connected AI Network', desc: 'Instant neighborhood AI lost-pet alerts with photo matching, localized seasonal health alerts (fleas, heat, kennel cough), and verified breed circles.' }
+    { id: 'products', name: 'Products', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: ShoppingBag, color: 'text-[#C87F59] bg-[#FAF4F0] border-[#D99A78]/60', title: 'AI-Curated Essentials & Smart Refills', badge: 'Connected AI Brands', desc: 'AI predicts when food, flea/tick preventatives, and prescription supplements run low, ordering vet-approved refills before you run out.' },
+    { id: 'community', name: 'Community', scope: 'ecosystem', scopeLabel: 'Connected Ecosystem', icon: Users, color: 'text-[#C87F59] bg-[#FAF4F0] border-[#D99A78]/60', title: 'AI Lost-Pet Radar & Community Health Circles', badge: 'Connected AI Network', desc: 'Instant neighborhood AI lost-pet alerts with photo matching, localized seasonal health alerts (fleas, heat, kennel cough), and verified breed circles.' }
   ];
 
   const filteredPillars = pillarScopeFilter === 'all'
@@ -361,8 +362,8 @@ export default function GreenLaneLandingPage() {
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-7 text-xs xl:text-sm font-medium text-[#343B37] whitespace-nowrap shrink min-w-0">
-              <a href="#home" className="inline-flex items-center text-[#173F35] font-semibold border-b-2 border-[#D99A78] py-1 transition-colors">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-7 text-[14.5px] xl:text-[16px] font-semibold text-[#343B37] whitespace-nowrap shrink min-w-0">
+              <a href="#home" className="inline-flex items-center text-[#173F35] font-bold border-b-2 border-[#D99A78] py-1 transition-colors">
                 Home
               </a>
               <a href="#ai-features" className="inline-flex items-center hover:text-[#173F35] transition-colors py-1 border-b-2 border-transparent">
@@ -371,9 +372,9 @@ export default function GreenLaneLandingPage() {
 
               {/* Ecosystem Dropdown */}
               <div className="relative group">
-                <button type="button" className="inline-flex items-center gap-1.5 hover:text-violet-900 transition-colors py-1 border-b-2 border-transparent group-hover:border-amber-500 group-hover:text-violet-900 font-medium">
+                <button type="button" className="inline-flex items-center gap-1.5 hover:text-[#173F35] transition-colors py-1 border-b-2 border-transparent group-hover:border-[#D99A78] group-hover:text-[#173F35]">
                   <span>AI Ecosystem</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-violet-700 transition-transform duration-200 group-hover:rotate-180" />
+                  <ChevronDown className="w-4 h-4 text-[#A8B9A1] group-hover:text-[#173F35] transition-transform duration-200 group-hover:rotate-180" />
                 </button>
                 <div className="absolute left-0 top-full pt-2 w-[340px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 z-50 pointer-events-none group-hover:pointer-events-auto">
                   <div className="rounded-2xl bg-white shadow-2xl border border-slate-200/90 p-2 space-y-1">
@@ -412,13 +413,13 @@ export default function GreenLaneLandingPage() {
                 </div>
               </div>
 
-              <a href="#workflow" className="inline-flex items-center hover:text-violet-900 transition-colors py-1 border-b-2 border-transparent">
+              <a href="#workflow" className="inline-flex items-center hover:text-[#173F35] transition-colors py-1 border-b-2 border-transparent">
                 14-Day AI Rollout
               </a>
-              <a href="#pricing" className="inline-flex items-center hover:text-violet-900 transition-colors py-1 border-b-2 border-transparent">
+              <a href="#pricing" className="inline-flex items-center hover:text-[#173F35] transition-colors py-1 border-b-2 border-transparent">
                 Plans &amp; Pricing
               </a>
-              <a href="#demo" className="inline-flex items-center hover:text-violet-900 transition-colors py-1 border-b-2 border-transparent">
+              <a href="#demo" className="inline-flex items-center hover:text-[#173F35] transition-colors py-1 border-b-2 border-transparent">
                 Book AI Demo
               </a>
             </nav>
@@ -719,13 +720,16 @@ export default function GreenLaneLandingPage() {
                     <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-violet-950/35 to-transparent pointer-events-none"></div>
 
                     <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto glass-node rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 shadow-sm">
-                      <span className="relative flex h-2.5 w-2.5 shrink-0">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#173F35] opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#173F35]"></span>
-                      </span>
-                      <div className="flex flex-col justify-center text-left pt-2.5">
-                        <p className="font-bold text-xs text-[#173F35] leading-none mb-1.5">AI Wellness Sync Active</p>
-                        <p className="text-[11px] text-[#343B37] font-medium leading-none">Vitals, Diet &amp; Vaccine Schedule Optimal</p>
+                      <div className="w-10 h-10 rounded-xl bg-[#EDF3EB] text-[#173F35] flex items-center justify-center shrink-0 border border-[#A8B9A1]/60 shadow-2xs relative">
+                        <Activity className="w-5 h-5 text-[#173F35]" />
+                        <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1E7B49] opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#1E7B49]"></span>
+                        </span>
+                      </div>
+                      <div className="flex flex-col justify-center text-left py-0.5">
+                        <p className="font-display font-extrabold text-xs sm:text-[13px] text-black leading-none mb-1">AI Wellness Sync Active</p>
+                        <p className="text-[11px] sm:text-xs font-bold text-[#C87F59] leading-none whitespace-nowrap">Vitals, Diet &amp; Vaccine Schedule Optimal</p>
                       </div>
                     </div>
                   </div>
@@ -733,60 +737,60 @@ export default function GreenLaneLandingPage() {
 
                 {/* Floating Badges */}
                 <div className="hidden sm:flex glass-node rounded-2xl px-3.5 py-2.5 items-center gap-2.5 absolute -top-5 right-4 z-20 animate-float shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-[#173F35] text-[#D99A78] flex items-center justify-center shrink-0 shadow-sm">
+                  <div className="w-10 h-10 rounded-xl bg-[#173F35] text-[#D99A78] border border-[#21493E] flex items-center justify-center shrink-0 shadow-2xs">
                     <Sparkles className="w-5 h-5 text-[#D99A78]" />
                   </div>
-                  <div className="flex flex-col justify-center text-left pt-2.5">
-                    <div className="flex items-center gap-1.5 leading-none mb-1.5">
-                      <span className="font-display font-bold text-sm text-[#173F35]">GreenLane Pet AI</span>
-                      <span className="px-1.5 py-0.5 text-[10px] font-bold bg-[#FAF4F0] text-[#D99A78] rounded-md flex items-center gap-1">
+                  <div className="flex flex-col justify-center text-left py-0.5">
+                    <div className="flex items-center gap-1.5 leading-none mb-1">
+                      <span className="font-display font-extrabold text-xs sm:text-[13px] text-black leading-none">GreenLane Pet AI</span>
+                      <span className="px-1.5 py-0.5 text-[9px] font-extrabold bg-[#FAF4F0] text-[#D99A78] rounded border border-[#D99A78]/40 flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#D99A78] animate-pulse"></span>
                         LIVE
                       </span>
                     </div>
-                    <p className="text-[11px] font-medium text-[#343B37] leading-none">Intelligent Companion &amp; Clinical Co-Pilot</p>
+                    <p className="text-[11px] sm:text-xs font-bold text-[#C87F59] leading-none whitespace-nowrap">Intelligent Companion &amp; Clinical Co-Pilot</p>
                   </div>
                 </div>
 
                 <div className="glass-node rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 absolute -top-4 left-2 sm:-left-5 z-20 animate-float-delayed shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-[#EDF3EB] text-[#173F35] flex items-center justify-center shrink-0 border border-[#A8B9A1]/50">
-                    <HeartPulse className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-xl bg-[#EDF3EB] text-[#173F35] flex items-center justify-center shrink-0 border border-[#A8B9A1]/60 shadow-2xs">
+                    <HeartPulse className="w-5 h-5 text-[#173F35]" />
                   </div>
-                  <div className="flex flex-col justify-center text-left pt-2.5">
-                    <p className="text-[11px] text-[#343B37] font-bold leading-none mb-1.5">Resting Vitals</p>
-                    <p className="text-xs font-bold text-[#173F35] leading-none whitespace-nowrap">
+                  <div className="flex flex-col justify-center text-left py-0.5">
+                    <p className="font-display font-extrabold text-xs sm:text-[13px] text-black leading-none mb-1">Resting Vitals</p>
+                    <p className="text-[11px] sm:text-xs font-bold text-[#C87F59] leading-none whitespace-nowrap">
                       AI Baseline 78 BPM · <span className="text-[#173F35] font-semibold">Normal</span>
                     </p>
                   </div>
                 </div>
 
                 <div className="hidden sm:flex glass-node rounded-2xl px-3.5 py-2.5 items-center gap-2.5 absolute top-1/2 -left-7 -translate-y-1/2 z-20 animate-float-slow shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF4F0] text-[#D99A78] flex items-center justify-center shrink-0 border border-[#D99A78]/40">
-                    <CalendarCheck2 className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-xl bg-[#FAF4F0] text-[#C87F59] flex items-center justify-center shrink-0 border border-[#D99A78]/50 shadow-2xs">
+                    <CalendarCheck2 className="w-5 h-5 text-[#C87F59]" />
                   </div>
-                  <div className="flex flex-col justify-center text-left pt-2.5">
-                    <p className="text-[11px] text-[#343B37] font-bold leading-none mb-1.5">Smart AI Reminder</p>
-                    <p className="text-xs font-bold text-[#173F35] leading-none whitespace-nowrap">Booster Due in 5d</p>
+                  <div className="flex flex-col justify-center text-left py-0.5">
+                    <p className="font-display font-extrabold text-xs sm:text-[13px] text-black leading-none mb-1">Smart AI Reminder</p>
+                    <p className="text-[11px] sm:text-xs font-bold text-[#C87F59] leading-none whitespace-nowrap">Booster Due in 5d</p>
                   </div>
                 </div>
 
                 <div className="hidden sm:flex glass-node rounded-2xl px-3.5 py-2.5 items-center gap-2.5 absolute top-1/3 -right-5 z-20 animate-float shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF4F0] text-[#D99A78] flex items-center justify-center shrink-0 border border-[#D99A78]/40">
-                    <ShoppingBag className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-xl bg-[#FAF4F0] text-[#C87F59] flex items-center justify-center shrink-0 border border-[#D99A78]/50 shadow-2xs">
+                    <ShoppingBag className="w-5 h-5 text-[#C87F59]" />
                   </div>
-                  <div className="flex flex-col justify-center text-left pt-2.5">
-                    <p className="text-[11px] text-[#343B37] font-bold leading-none mb-1.5">AI Auto-Refill</p>
-                    <p className="text-xs font-bold text-[#173F35] leading-none whitespace-nowrap">Joint &amp; Coat Diet Refill Calculated</p>
+                  <div className="flex flex-col justify-center text-left py-0.5">
+                    <p className="font-display font-extrabold text-xs sm:text-[13px] text-black leading-none mb-1">AI Auto-Refill</p>
+                    <p className="text-[11px] sm:text-xs font-bold text-[#C87F59] leading-none whitespace-nowrap">Joint &amp; Coat Diet Refill Calculated</p>
                   </div>
                 </div>
 
                 <div className="hidden sm:flex glass-node rounded-2xl px-3.5 py-2.5 items-center gap-2.5 absolute -bottom-5 right-3 sm:-right-4 z-20 animate-float-delayed shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-[#EDF3EB] text-[#173F35] flex items-center justify-center shrink-0 border border-[#A8B9A1]/50">
-                    <Home className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-xl bg-[#EDF3EB] text-[#173F35] flex items-center justify-center shrink-0 border border-[#A8B9A1]/60 shadow-2xs">
+                    <Home className="w-5 h-5 text-[#173F35]" />
                   </div>
-                  <div className="flex flex-col justify-center text-left pt-2.5">
-                    <p className="text-[11px] text-[#343B37] font-bold leading-none mb-1.5">Verified Stays</p>
-                    <p className="text-xs font-bold text-[#173F35] leading-none whitespace-nowrap">3 AI-Screened Boarding Hosts</p>
+                  <div className="flex flex-col justify-center text-left py-0.5">
+                    <p className="font-display font-extrabold text-xs sm:text-[13px] text-black leading-none mb-1">Verified Stays</p>
+                    <p className="text-[11px] sm:text-xs font-bold text-[#C87F59] leading-none whitespace-nowrap">3 AI-Screened Boarding Hosts</p>
                   </div>
                 </div>
               </div>
@@ -816,17 +820,17 @@ export default function GreenLaneLandingPage() {
                 </div>
 
                 {/* Filter Pills */}
-                <div className="inline-flex items-center p-1.5 rounded-2xl bg-[#F6F2E9] border border-[#E2DDD4] shrink-0 self-start lg:self-center">
+                <div className="inline-flex items-center p-1.5 rounded-2xl bg-white border border-[#E2DDD4] shrink-0 self-start lg:self-center shadow-2xs">
                   <button
                     type="button"
                     onClick={() => setPillarScopeFilter('all')}
                     className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${pillarScopeFilter === 'all'
-                      ? 'bg-white text-[#173F35] shadow-xs border border-[#E2DDD4]'
+                      ? 'bg-[#173F35] text-white shadow-xs'
                       : 'text-[#343B37] hover:text-[#173F35]'
                       }`}
                   >
                     <span>All</span>
-                    <span className={`text-[11px] px-1.5 py-0.2 rounded-full font-extrabold ${pillarScopeFilter === 'all' ? 'bg-[#EDF3EB] text-[#173F35]' : 'bg-[#E2DDD4] text-[#343B37]'
+                    <span className={`text-[11px] px-1.5 py-0.2 rounded-full font-extrabold ${pillarScopeFilter === 'all' ? 'bg-[#D99A78] text-[#173F35]' : 'bg-[#FAF4F0] text-[#D99A78]'
                       }`}>
                       8
                     </span>
@@ -834,8 +838,8 @@ export default function GreenLaneLandingPage() {
                   <button
                     type="button"
                     onClick={() => setPillarScopeFilter('day_one')}
-                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${pillarScopeFilter === 'day_one'
-                      ? 'bg-[#173F35] text-white shadow-xs font-bold'
+                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${pillarScopeFilter === 'day_one'
+                      ? 'bg-[#173F35] text-white shadow-xs'
                       : 'text-[#343B37] hover:text-[#173F35]'
                       }`}
                   >
@@ -845,12 +849,12 @@ export default function GreenLaneLandingPage() {
                   <button
                     type="button"
                     onClick={() => setPillarScopeFilter('ecosystem')}
-                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${pillarScopeFilter === 'ecosystem'
-                      ? 'bg-[#D99A78] text-[#173F35] shadow-xs font-bold'
-                      : 'text-[#343B37] hover:text-[#D99A78]'
+                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${pillarScopeFilter === 'ecosystem'
+                      ? 'bg-[#173F35] text-white shadow-xs'
+                      : 'text-[#343B37] hover:text-[#173F35]'
                       }`}
                   >
-                    <span className="w-2 h-2 rounded-full bg-[#173F35]"></span>
+                    <span className="w-2 h-2 rounded-full bg-[#D99A78]"></span>
                     <span>AI Ecosystem</span>
                   </button>
                 </div>
@@ -868,23 +872,23 @@ export default function GreenLaneLandingPage() {
                     type="button"
                     onClick={() => { setActivePillarId(pillar.id); trackEvent('care_pillar_selected', { pillar: pillar.id }); }}
                     className={`flex flex-col items-center justify-center py-3.5 px-2 rounded-xl transition-all duration-200 border-2 relative ${isActive
-                      ? 'bg-[#EDF3EB] text-black border-[#173F35] shadow-md scale-[1.02] ring-1 ring-[#173F35]'
-                      : 'bg-white hover:bg-[#FAF8F3] text-black border-[#E2DDD4] hover:border-[#D99A78] hover:shadow-xs'
+                      ? 'bg-[#173F35] text-white border-[#173F35] shadow-md scale-[1.02]'
+                      : 'bg-white hover:bg-[#FAF8F3] text-[#173F35] border-[#E2DDD4] hover:border-[#173F35] hover:shadow-xs'
                       }`}
                   >
                     <span className={`text-[12px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full mb-2 ${isActive
-                      ? 'bg-[#173F35] text-white'
-                      : isDayOne ? 'bg-[#EDF3EB] text-black border border-[#A8B9A1]/60' : 'bg-[#FAF4F0] text-black border border-[#D99A78]/50'
+                      ? 'bg-[#D99A78] text-[#173F35]'
+                      : isDayOne ? 'bg-[#EDF3EB] text-[#173F35] border border-[#A8B9A1]/60' : 'bg-[#FAF4F0] text-[#173F35] border border-[#D99A78]/60'
                       }`}>
                       {isDayOne ? 'Day 1' : 'Network'}
                     </span>
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-1.5 transition-colors border ${isActive
-                      ? 'bg-[#173F35] text-[#D99A78] border-[#173F35] shadow-xs'
+                      ? 'bg-[#D99A78] text-[#173F35] border-[#D99A78] shadow-xs'
                       : pillar.color
                       }`}>
                       <IconComponent className="w-5 h-5" />
                     </div>
-                    <span className="text-[12.5px] font-extrabold tracking-tight text-black">{pillar.name}</span>
+                    <span className={`text-[12.5px] font-bold tracking-tight ${isActive ? 'text-white' : 'text-[#173F35]'}`}>{pillar.name}</span>
                   </button>
                 );
               })}
@@ -899,11 +903,13 @@ export default function GreenLaneLandingPage() {
                 <div className="pt-1 sm:pt-2 space-y-2">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="font-display font-extrabold text-lg sm:text-xl text-black">{selectedPillar.title}</span>
-                    <span className={`text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-2xs ${selectedPillar.scope === 'day_one' ? 'bg-[#173F35] text-[#D99A78]' : 'bg-[#D99A78] text-[#173F35]'
+                    <span className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-2xs ${selectedPillar.scope === 'day_one'
+                      ? 'bg-[#EDF3EB] text-[#173F35] border border-[#A8B9A1]/60'
+                      : 'bg-[#FAF4F0] text-[#173F35] border border-[#D99A78]/60'
                       }`}>
                       {selectedPillar.scopeLabel}
                     </span>
-                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#EDF3EB] text-[#173F35] border border-[#A8B9A1]/50 shadow-2xs">
+                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#FAF4F0] text-[#173F35] border border-[#D99A78]/60 shadow-2xs">
                       {selectedPillar.badge}
                     </span>
                   </div>
@@ -929,29 +935,29 @@ export default function GreenLaneLandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Everyday Guidance vs Urgent Vet Escalation */}
           <div className="mb-8 lg:mb-10 rounded-2xl bg-[#F6F2E9] border-2 border-[#E2DDD4] shadow-soft p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-            <div className="lg:col-span-5 flex items-start gap-3.5 p-3.5 rounded-xl bg-[#E9EFE7] border border-[#A8B9A1]/60">
+            <div className="lg:col-span-5 flex items-start gap-3.5 p-3.5 rounded-xl bg-gradient-to-b from-white to-[#E9EFE7] border-2 border-[#A8B9A1]/60 shadow-xs">
               <div className="w-10 h-10 rounded-xl bg-[#173F35] text-[#D99A78] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                 <Bot className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm sm:text-base lg:text-[18px] font-bold text-[#173F35] leading-none mb-1">
+                <p className="text-sm sm:text-base lg:text-[18px] font-extrabold text-black leading-none mb-1">
                   Everyday Guidance (AI Companion)
                 </p>
-                <p className="text-xs sm:text-sm lg:text-[16px] text-[#343B37] leading-snug">
+                <p className="text-xs sm:text-sm lg:text-[15px] text-[#343B37] leading-relaxed">
                   Vaccine schedules, routine prep, nutrition comparisons, and pre-visit notes to organize care smoothly.
                 </p>
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex items-start gap-3.5 p-3.5 rounded-xl bg-[#F5E8E0] border border-[#D99A78]/60">
-              <div className="w-10 h-10 rounded-xl bg-[#D99A78] text-[#173F35] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+            <div className="lg:col-span-5 flex items-start gap-3.5 p-3.5 rounded-xl bg-gradient-to-b from-white to-[#FAF4F0] border-2 border-[#D99A78]/60 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-[#173F35] text-[#D99A78] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                 <Stethoscope className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm sm:text-base lg:text-[18px] font-bold text-[#874C2F] whitespace-nowrap leading-none mb-1">
+                <p className="text-sm sm:text-base lg:text-[18px] font-extrabold text-black whitespace-nowrap leading-none mb-1">
                   Urgent Vet Escalation (Red-Flag)
                 </p>
-                <p className="text-xs sm:text-sm lg:text-[16px] text-[#343B37] leading-snug">
+                <p className="text-xs sm:text-sm lg:text-[15px] text-[#343B37] leading-relaxed">
                   Difficulty breathing, collapse, active seizures, uncontrolled bleeding, or suspected toxin ingestion requires immediate vet care.
                 </p>
               </div>
@@ -961,7 +967,7 @@ export default function GreenLaneLandingPage() {
               <button
                 type="button"
                 onClick={() => handleTriggerScenario('chocolate')}
-                className="w-full inline-flex items-center justify-center gap-1.5 text-center text-xs font-bold bg-[#D99A78] hover:bg-[#C87F59] active:scale-95 text-[#173F35] px-4 py-2.5 rounded-xl transition-all shadow-xs hover:shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-1.5 text-center text-xs font-bold bg-[#D99A78] hover:bg-[#C87F59] active:scale-95 text-[#173F35] px-4 py-2.5 rounded-xl border border-[#D99A78] transition-all shadow-xs hover:shadow-[0_4px_16px_-2px_rgba(217,154,120,0.3)]"
               >
                 <ShieldAlert className="w-3.5 h-3.5 text-[#173F35] shrink-0" />
                 <span className="whitespace-nowrap">Test Red-Flag Check</span>
@@ -969,9 +975,9 @@ export default function GreenLaneLandingPage() {
               <button
                 type="button"
                 onClick={() => handleOpenDemoModal('clinic')}
-                className="w-full inline-flex items-center justify-center gap-1.5 text-center text-xs font-bold bg-[#173F35] hover:bg-[#21493E] active:scale-95 text-white px-4 py-2.5 rounded-xl transition-all shadow-xs hover:shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-1.5 text-center text-xs font-bold bg-[#173F35] hover:bg-[#21493E] active:scale-95 text-white px-4 py-2.5 rounded-xl border border-[#173F35] transition-all shadow-xs hover:shadow-[0_4px_16px_-2px_rgba(23,63,53,0.3)]"
               >
-                <CalendarPlus className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <CalendarPlus className="w-3.5 h-3.5 text-[#D99A78] shrink-0" />
                 <span className="whitespace-nowrap">Contact Vet / Clinic</span>
               </button>
             </div>
@@ -1276,61 +1282,61 @@ export default function GreenLaneLandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {/* Card 1: Green */}
-            <div className="rounded-xl bg-[#EDF3EB] border-2 border-[#A8B9A1]/60 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-md hover:border-[#173F35] transition-all">
+            <div className="rounded-xl bg-gradient-to-b from-white to-[#EDF3EB] border-2 border-[#A8B9A1]/60 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-[0_8px_24px_-4px_rgba(23,63,53,0.16)] hover:border-[#173F35] hover:-translate-y-0.5 transition-all duration-300">
               <div className="flex items-center">
-                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#173F35] text-[#F6F2E9]">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#173F35] text-[#F6F2E9] shadow-2xs">
                   AI Health Assistant
                 </span>
               </div>
-              <h3 className="font-display font-bold text-base sm:text-lg text-[#173F35] mt-1.5 mb-0 leading-tight">
+              <h3 className="font-display font-extrabold text-base sm:text-lg text-black mt-2 mb-0 leading-tight">
                 24/7 AI Health &amp; Triage
               </h3>
-              <p className="text-sm sm:text-[15px] text-[#343B37] leading-normal mt-1 mb-0">
+              <p className="text-sm sm:text-[15px] text-[#343B37] leading-relaxed mt-1.5 mb-0">
                 Get instant answers, care advice and personalised recommendations with clear veterinary guardrails.
               </p>
             </div>
 
             {/* Card 2: Brown */}
-            <div className="rounded-xl bg-[#F7E9E1] border-2 border-[#D99A78]/60 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-md hover:border-[#D99A78] transition-all">
+            <div className="rounded-xl bg-gradient-to-b from-white to-[#F7E9E1] border-2 border-[#D99A78]/60 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-[0_8px_24px_-4px_rgba(217,154,120,0.22)] hover:border-[#D99A78] hover:-translate-y-0.5 transition-all duration-300">
               <div className="flex items-center">
-                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#D99A78] text-[#173F35]">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#D99A78] text-[#173F35] shadow-2xs">
                   Messaging &amp; Booking
                 </span>
               </div>
-              <h3 className="font-display font-bold text-base sm:text-lg text-[#173F35] mt-1.5 mb-0 leading-tight">
+              <h3 className="font-display font-extrabold text-base sm:text-lg text-black mt-2 mb-0 leading-tight">
                 Pet Messaging &amp; Visits
               </h3>
-              <p className="text-sm sm:text-[15px] text-[#343B37] leading-normal mt-1 mb-0">
+              <p className="text-sm sm:text-[15px] text-[#343B37] leading-relaxed mt-1.5 mb-0">
                 Secure chat with your vet, care team or clinic. Book, reschedule and manage appointments with ease.
               </p>
             </div>
 
             {/* Card 3: Green */}
-            <div className="rounded-xl bg-[#EDF3EB] border-2 border-[#A8B9A1]/60 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-md hover:border-[#173F35] transition-all">
+            <div className="rounded-xl bg-gradient-to-b from-white to-[#EDF3EB] border-2 border-[#A8B9A1]/60 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-[0_8px_24px_-4px_rgba(23,63,53,0.16)] hover:border-[#173F35] hover:-translate-y-0.5 transition-all duration-300">
               <div className="flex items-center">
-                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#173F35] text-[#F6F2E9]">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#173F35] text-[#F6F2E9] shadow-2xs">
                   Care Continuity
                 </span>
               </div>
-              <h3 className="font-display font-bold text-base sm:text-lg text-[#173F35] mt-1.5 mb-0 leading-tight">
+              <h3 className="font-display font-extrabold text-base sm:text-lg text-black mt-2 mb-0 leading-tight">
                 Health Records &amp; Meds
               </h3>
-              <p className="text-sm sm:text-[15px] text-[#343B37] leading-normal mt-1 mb-0">
+              <p className="text-sm sm:text-[15px] text-[#343B37] leading-relaxed mt-1.5 mb-0">
                 Vaccinations, medical history, prescriptions and automated reminders for your pet&apos;s medication — all in one place.
               </p>
             </div>
 
             {/* Card 4: Brown */}
-            <div className="rounded-xl bg-[#F7E9E1] border-2 border-[#D99A78]/60 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-md hover:border-[#D99A78] transition-all">
+            <div className="rounded-xl bg-gradient-to-b from-white to-[#F7E9E1] border-2 border-[#D99A78]/60 p-4 sm:p-5 flex flex-col h-full shadow-sm hover:shadow-[0_8px_24px_-4px_rgba(217,154,120,0.22)] hover:border-[#D99A78] hover:-translate-y-0.5 transition-all duration-300">
               <div className="flex items-center">
-                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#D99A78] text-[#173F35]">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#D99A78] text-[#173F35] shadow-2xs">
                   Preventive Insights
                 </span>
               </div>
-              <h3 className="font-display font-bold text-base sm:text-lg text-[#173F35] mt-1.5 mb-0 leading-tight">
+              <h3 className="font-display font-extrabold text-base sm:text-lg text-black mt-2 mb-0 leading-tight">
                 Health Insights &amp; Alerts
               </h3>
-              <p className="text-sm sm:text-[15px] text-[#343B37] leading-normal mt-1 mb-0">
+              <p className="text-sm sm:text-[15px] text-[#343B37] leading-relaxed mt-1.5 mb-0">
                 Track wellness, get alerts, stay ahead of potential issues, and sync directly with connected diet &amp; care partners.
               </p>
             </div>
@@ -1422,20 +1428,22 @@ export default function GreenLaneLandingPage() {
 
             {/* Right Side: Key Rollout Guarantees */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 shrink-0 lg:max-w-md w-full">
-              <div className="rounded-xl bg-[#FAF8F3] border-2 border-[#E2DDD4] p-4 sm:p-5 shadow-sm flex flex-col items-center justify-center text-center hover:border-[#173F35] hover:shadow-md transition-all">
-                <div className="w-10 h-10 rounded-xl bg-[#EDF3EB] text-[#173F35] flex items-center justify-center mb-2.5 shadow-2xs">
-                  <ShieldCheck className="w-5 h-5 text-[#173F35]" />
+              {/* Card 1: Green */}
+              <div className="rounded-xl bg-gradient-to-b from-white to-[#EDF3EB] border-2 border-[#A8B9A1]/60 p-4 sm:p-5 shadow-sm flex flex-col items-center justify-center text-center hover:border-[#173F35] hover:shadow-[0_8px_24px_-4px_rgba(23,63,53,0.16)] hover:-translate-y-0.5 transition-all duration-300">
+                <div className="w-10 h-10 rounded-xl bg-[#173F35] text-[#EDF3EB] flex items-center justify-center mb-2.5 shadow-2xs">
+                  <ShieldCheck className="w-5 h-5 text-[#EDF3EB]" />
                 </div>
-                <p className="text-[15px] sm:text-base font-bold text-[#173F35] leading-tight m-0 mb-0">Zero Live Disruption</p>
-                <p className="text-sm sm:text-[15px] text-[#343B37] mt-1.5 leading-tight m-0 mb-0">2-way PIMS sync without downtime during clinic hours</p>
+                <p className="font-display font-extrabold text-[15px] sm:text-base text-black leading-tight m-0 mb-0">Zero Live Disruption</p>
+                <p className="text-sm sm:text-[15px] text-[#343B37] mt-1.5 leading-snug m-0 mb-0">2-way PIMS sync without downtime during clinic hours</p>
               </div>
 
-              <div className="rounded-xl bg-[#FAF8F3] border-2 border-[#E2DDD4] p-4 sm:p-5 shadow-sm flex flex-col items-center justify-center text-center hover:border-[#D99A78] hover:shadow-md transition-all">
-                <div className="w-10 h-10 rounded-xl bg-[#FAF4F0] text-[#D99A78] flex items-center justify-center mb-2.5 shadow-2xs">
-                  <Sparkles className="w-5 h-5 text-[#D99A78]" />
+              {/* Card 2: Brown */}
+              <div className="rounded-xl bg-gradient-to-b from-white to-[#F7E9E1] border-2 border-[#D99A78]/60 p-4 sm:p-5 shadow-sm flex flex-col items-center justify-center text-center hover:border-[#D99A78] hover:shadow-[0_8px_24px_-4px_rgba(217,154,120,0.22)] hover:-translate-y-0.5 transition-all duration-300">
+                <div className="w-10 h-10 rounded-xl bg-[#D99A78] text-[#173F35] flex items-center justify-center mb-2.5 shadow-2xs">
+                  <Sparkles className="w-5 h-5 text-[#173F35]" />
                 </div>
-                <p className="text-[15px] sm:text-base font-bold text-[#173F35] leading-tight m-0 mb-0">Shadow-Tested Pilot</p>
-                <p className="text-sm sm:text-[15px] text-[#343B37] mt-1.5 leading-tight m-0 mb-0">Vets validate pre-intake before pet parents interact</p>
+                <p className="font-display font-extrabold text-[15px] sm:text-base text-black leading-tight m-0 mb-0">Shadow-Tested Pilot</p>
+                <p className="text-sm sm:text-[15px] text-[#343B37] mt-1.5 leading-snug m-0 mb-0">Vets validate pre-intake before pet parents interact</p>
               </div>
             </div>
           </div>
@@ -1444,23 +1452,33 @@ export default function GreenLaneLandingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
             {workflowSteps.map(s => {
               const active = s.step === activeWorkflowStep;
+              const isGreen = s.step % 2 !== 0; // Steps 1 & 3 Green, Steps 2 & 4 Brown
               return (
                 <button
                   key={s.step}
                   type="button"
                   onClick={() => { setActiveWorkflowStep(s.step); trackEvent('workflow_step_selected', { step: s.step }); }}
                   className={`text-center flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-xl border-2 transition-all min-h-[96px] ${active
-                    ? 'bg-[#173F35] text-white border-[#173F35] shadow-lg ring-2 ring-[#173F35]/20'
-                    : 'bg-white hover:bg-[#FAF8F3] text-[#343B37] border-[#E2DDD4] shadow-sm hover:border-[#173F35] hover:shadow-md'
+                    ? 'bg-[#173F35] text-white border-[#173F35] shadow-md ring-2 ring-[#D99A78]/40 scale-[1.02]'
+                    : isGreen
+                      ? 'bg-gradient-to-b from-white to-[#EDF3EB] border-[#A8B9A1]/60 shadow-xs hover:border-[#173F35] hover:shadow-[0_6px_20px_-4px_rgba(23,63,53,0.14)] hover:-translate-y-0.5'
+                      : 'bg-gradient-to-b from-white to-[#F7E9E1] border-[#D99A78]/60 shadow-xs hover:border-[#D99A78] hover:shadow-[0_6px_20px_-4px_rgba(217,154,120,0.2)] hover:-translate-y-0.5'
                     }`}
                 >
                   <div className="flex items-center justify-center gap-1.5 text-xs font-bold leading-tight mb-1">
-                    <span className={active ? 'text-[#D99A78]' : 'text-[#D99A78]'}>STEP 0{s.step}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${active
+                      ? 'bg-[#D99A78] text-[#173F35]'
+                      : isGreen
+                        ? 'bg-[#EDF3EB] text-[#173F35] border border-[#A8B9A1]/60'
+                        : 'bg-[#FAF4F0] text-[#173F35] border border-[#D99A78]/60'
+                      }`}>
+                      STEP 0{s.step}
+                    </span>
                     <span className={active ? 'text-white/60' : 'text-[#A8B9A1]'}>·</span>
-                    <span className={active ? 'text-white/90' : 'text-[#343B37]/80'}>{s.windowLabel.split('·')[0].trim()}</span>
+                    <span className={active ? 'text-white/90 font-medium' : 'text-[#343B37]/80 font-medium'}>{s.windowLabel.split('·')[0].trim()}</span>
                   </div>
-                  <p className="font-display font-bold text-[15px] sm:text-base leading-tight m-0 mb-0">{s.tabTitle}</p>
-                  <p className={`text-sm sm:text-[15px] leading-tight mt-1 m-0 mb-0 ${active ? 'text-[#EDF3EB]' : 'text-[#343B37]/70'}`}>{s.tabSub}</p>
+                  <p className={`font-display font-extrabold text-[15px] sm:text-base leading-tight m-0 mb-0 ${active ? 'text-white' : 'text-black'}`}>{s.tabTitle}</p>
+                  <p className={`text-xs sm:text-[13px] leading-tight mt-1 m-0 mb-0 ${active ? 'text-[#EDF3EB] font-medium' : 'text-[#343B37]/80 font-medium'}`}>{s.tabSub}</p>
                 </button>
               );
             })}
@@ -1475,7 +1493,7 @@ export default function GreenLaneLandingPage() {
                   <span className="text-xs sm:text-sm font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#173F35] text-[#D99A78] shadow-2xs">
                     {currentStepObj.windowLabel}
                   </span>
-                  <span className="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-[#FAF4F0] text-[#D99A78] border border-[#D99A78]/40 shadow-2xs">
+                  <span className="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-[#FAF4F0] text-[#173F35] border border-[#D99A78]/60 shadow-2xs">
                     {currentRegionObj.label}
                   </span>
                 </div>
@@ -1503,7 +1521,7 @@ export default function GreenLaneLandingPage() {
               </div>
 
               <div>
-                <h3 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[28px] text-[#173F35] mb-0">{currentStepObj.title}</h3>
+                <h3 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[28px] text-black mb-0">{currentStepObj.title}</h3>
                 <p className="text-base lg:text-[17px] text-[#343B37] mt-2 mb-0 leading-relaxed">{currentStepObj.summary}</p>
               </div>
 
@@ -1514,16 +1532,36 @@ export default function GreenLaneLandingPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="rounded-xl bg-[#FAF8F3] border-2 border-[#E2DDD4] p-4 sm:p-5 space-y-2 shadow-sm hover:border-[#173F35] hover:bg-white transition-all">
-                <p className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#173F35] m-0 mb-0">Vet Clinics</p>
+              {/* Card 1: Vet Clinics (Green) */}
+              <div className="rounded-xl bg-gradient-to-b from-white to-[#EDF3EB] border-2 border-[#A8B9A1]/60 p-4 sm:p-5 space-y-2 shadow-xs hover:border-[#173F35] hover:shadow-[0_8px_20px_-4px_rgba(23,63,53,0.15)] transition-all">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#173F35] text-[#EDF3EB] flex items-center justify-center shrink-0 shadow-2xs">
+                    <Stethoscope className="w-4 h-4 text-[#EDF3EB]" />
+                  </div>
+                  <p className="font-display font-extrabold text-sm sm:text-base uppercase tracking-wider text-black m-0 mb-0">Vet Clinics</p>
+                </div>
                 <p className="text-sm sm:text-[15px] text-[#343B37] leading-relaxed m-0 mb-0">{currentStepObj.clinicAction}</p>
               </div>
-              <div className="rounded-xl bg-[#FAF8F3] border-2 border-[#E2DDD4] p-4 sm:p-5 space-y-2 shadow-sm hover:border-[#D99A78] hover:bg-white transition-all">
-                <p className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#D99A78] m-0 mb-0">Care &amp; Brand Partners</p>
+
+              {/* Card 2: Care & Brand Partners (Brown / Terracotta) */}
+              <div className="rounded-xl bg-gradient-to-b from-white to-[#F7E9E1] border-2 border-[#D99A78]/60 p-4 sm:p-5 space-y-2 shadow-xs hover:border-[#D99A78] hover:shadow-[0_8px_20px_-4px_rgba(217,154,120,0.2)] transition-all">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#D99A78] text-[#173F35] flex items-center justify-center shrink-0 shadow-2xs">
+                    <HeartHandshake className="w-4 h-4 text-[#173F35]" />
+                  </div>
+                  <p className="font-display font-extrabold text-sm sm:text-base uppercase tracking-wider text-black m-0 mb-0">Care &amp; Brand Partners</p>
+                </div>
                 <p className="text-sm sm:text-[15px] text-[#343B37] leading-relaxed m-0 mb-0">{currentStepObj.providerAction}</p>
               </div>
-              <div className="rounded-xl bg-[#FAF8F3] border-2 border-[#E2DDD4] p-4 sm:p-5 space-y-2 shadow-sm hover:border-[#173F35] hover:bg-white transition-all">
-                <p className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#173F35] m-0 mb-0">Pet Parents</p>
+
+              {/* Card 3: Pet Parents (Green) */}
+              <div className="rounded-xl bg-gradient-to-b from-white to-[#EDF3EB] border-2 border-[#A8B9A1]/60 p-4 sm:p-5 space-y-2 shadow-xs hover:border-[#173F35] hover:shadow-[0_8px_20px_-4px_rgba(23,63,53,0.15)] transition-all">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#173F35] text-[#EDF3EB] flex items-center justify-center shrink-0 shadow-2xs">
+                    <Heart className="w-4 h-4 text-[#EDF3EB]" />
+                  </div>
+                  <p className="font-display font-extrabold text-sm sm:text-base uppercase tracking-wider text-black m-0 mb-0">Pet Parents</p>
+                </div>
                 <p className="text-sm sm:text-[15px] text-[#343B37] leading-relaxed m-0 mb-0">{currentStepObj.parentAction}</p>
               </div>
             </div>
@@ -1894,13 +1932,13 @@ export default function GreenLaneLandingPage() {
                           type="button"
                           onClick={() => setDemoTrack(t.key)}
                           className={`p-3.5 sm:p-4 rounded-xl text-left transition-all flex flex-col justify-center min-h-[92px] ${demoTrack === t.key
-                            ? 'border-2 border-[#173F35] bg-[#173F35] text-white'
-                            : 'border-2 border-[#E2DDD4] bg-white hover:border-[#D99A78] text-[#343B37]'
+                            ? 'border-2 border-[#173F35] bg-[#173F35] text-white shadow-md ring-2 ring-[#D99A78]/30 scale-[1.01]'
+                            : 'border-2 border-[#E2DDD4] bg-white hover:bg-[#FAF8F3] hover:border-[#D99A78]/60 text-[#343B37] shadow-xs hover:shadow-sm'
                             }`}
                         >
                           <div>
-                            <p className="text-[15px] sm:text-base font-bold leading-tight m-0 mb-1">{t.title}</p>
-                            <p className={`text-sm sm:text-[15px] leading-tight m-0 mb-0 ${demoTrack === t.key ? 'text-[#F6F2E9]/80' : 'text-[#343B37]/70'}`}>{t.sub}</p>
+                            <p className={`text-[15px] sm:text-base font-extrabold leading-tight m-0 mb-1 ${demoTrack === t.key ? 'text-white' : 'text-black'}`}>{t.title}</p>
+                            <p className={`text-xs sm:text-[13px] leading-tight m-0 mb-0 ${demoTrack === t.key ? 'text-[#EDF3EB] font-medium' : 'text-[#343B37]/80'}`}>{t.sub}</p>
                           </div>
                         </button>
                       ))}
@@ -2076,22 +2114,28 @@ export default function GreenLaneLandingPage() {
                         { label: '15-min Live AI Walkthrough', sub: 'AI triage, booking & timeline' },
                         { label: 'Sandbox Pilot Setup', sub: 'Test AI workflows & webhooks' },
                         { label: 'Custom Clinic Workflow Audit', sub: '14-day AI rollout & ROI plan' }
-                      ].map(f => (
-                        <button
-                          key={f.label}
-                          type="button"
-                          onClick={() => setDemoFormat(f.label)}
-                          className={`p-3.5 sm:p-4 rounded-xl text-left transition-all flex flex-col justify-center min-h-[92px] ${demoFormat === f.label
-                            ? 'border-2 border-[#173F35] bg-[#EDF3EB]'
-                            : 'border-2 border-[#E2DDD4] bg-white hover:border-[#173F35]'
-                            }`}
-                        >
-                          <div>
-                            <p className="text-[15px] sm:text-base font-bold text-[#173F35] leading-tight m-0 mb-1">{f.label}</p>
-                            <p className="text-sm sm:text-[15px] text-[#343B37]/80 leading-tight m-0 mb-0">{f.sub}</p>
-                          </div>
-                        </button>
-                      ))}
+                      ].map(f => {
+                        const isSelected = demoFormat === f.label;
+                        return (
+                          <button
+                            key={f.label}
+                            type="button"
+                            onClick={() => setDemoFormat(f.label)}
+                            className={`p-3.5 sm:p-4 rounded-xl text-left transition-all flex flex-col justify-center min-h-[92px] ${isSelected
+                              ? 'border-2 border-[#173F35] bg-gradient-to-b from-white to-[#EDF3EB] shadow-md ring-2 ring-[#173F35]/15 scale-[1.01]'
+                              : 'border-2 border-[#E2DDD4] bg-white hover:bg-[#FAF8F3] hover:border-[#D99A78]/60 text-[#343B37] shadow-xs hover:shadow-sm'
+                              }`}
+                          >
+                            <div>
+                              <p className={`text-[15px] sm:text-base font-extrabold leading-tight m-0 mb-1 flex items-center justify-between ${isSelected ? 'text-[#173F35]' : 'text-black'}`}>
+                                <span>{f.label}</span>
+                                {isSelected && <CheckCircle2 className="w-4 h-4 text-[#173F35] shrink-0" />}
+                              </p>
+                              <p className={`text-xs sm:text-[13px] leading-tight m-0 mb-0 ${isSelected ? 'text-[#343B37] font-medium' : 'text-[#343B37]/80'}`}>{f.sub}</p>
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -2099,44 +2143,44 @@ export default function GreenLaneLandingPage() {
                     <label className="block text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#173F35]">Step 3 · Your Details</label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs sm:text-sm font-semibold text-[#343B37] mb-1">Full Name</label>
+                        <label className="block text-xs sm:text-sm font-bold text-[#343B37] mb-1">Full Name</label>
                         <input
                           type="text"
                           required
                           value={demoFormData.name}
                           onChange={(e) => setDemoFormData({ ...demoFormData, name: e.target.value })}
                           placeholder="Dr. Camille Laurent"
-                          className="w-full px-4 py-2.5 rounded-xl border border-[#E2DDD4] bg-white text-sm focus:border-[#173F35] focus:outline-none"
+                          className="w-full px-4 py-2.5 rounded-xl border-2 border-[#E2DDD4] bg-white text-sm text-[#173F35] font-medium placeholder:text-[#343B37]/50 focus:border-[#173F35] focus:outline-none transition-colors shadow-2xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs sm:text-sm font-semibold text-[#343B37] mb-1">Email Address</label>
+                        <label className="block text-xs sm:text-sm font-bold text-[#343B37] mb-1">Email Address</label>
                         <input
                           type="email"
                           required
                           value={demoFormData.email}
                           onChange={(e) => setDemoFormData({ ...demoFormData, email: e.target.value })}
                           placeholder="camille@clinic-example.be"
-                          className="w-full px-4 py-2.5 rounded-xl border border-[#E2DDD4] bg-white text-sm focus:border-[#173F35] focus:outline-none"
+                          className="w-full px-4 py-2.5 rounded-xl border-2 border-[#E2DDD4] bg-white text-sm text-[#173F35] font-medium placeholder:text-[#343B37]/50 focus:border-[#173F35] focus:outline-none transition-colors shadow-2xs"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs sm:text-sm font-semibold text-[#343B37] mb-1">Clinic, Brand, or Pet Name (Optional)</label>
+                      <label className="block text-xs sm:text-sm font-bold text-[#343B37] mb-1">Clinic, Brand, or Pet Name (Optional)</label>
                       <input
                         type="text"
                         value={demoFormData.org}
                         onChange={(e) => setDemoFormData({ ...demoFormData, org: e.target.value })}
                         placeholder="Wavre Vet &amp; Wellness / Max (3y Golden Retriever)"
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#E2DDD4] bg-white text-sm focus:border-[#173F35] focus:outline-none"
+                        className="w-full px-4 py-2.5 rounded-xl border-2 border-[#E2DDD4] bg-white text-sm text-[#173F35] font-medium placeholder:text-[#343B37]/50 focus:border-[#173F35] focus:outline-none transition-colors shadow-2xs"
                       />
                     </div>
 
                     <div className="pt-1">
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center gap-2.5 bg-[#173F35] hover:bg-[#21493E] text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg shadow-[#173F35]/15 transition-all active:scale-95"
+                        className="inline-flex items-center justify-center gap-2.5 bg-[#173F35] hover:bg-[#21493E] text-white font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg shadow-[#173F35]/20 hover:shadow-xl transition-all active:scale-95"
                       >
                         <span>Contact</span>
                         <ArrowRight className="w-4 h-4 text-[#D99A78]" />
@@ -2215,24 +2259,24 @@ export default function GreenLaneLandingPage() {
                   <span>Care that connects · GreenLane Pet</span>
                 </div>
                 <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[40px] text-white leading-tight">
-                  Join the Future of Pet Healthcare.
+                  Join the <span className="text-[#D99A78]">Future of Pet Healthcare.</span>
                 </h2>
-                <p className="text-base lg:text-[18px] text-[#F6F2E9]/90 leading-relaxed">
+                <p className="text-base lg:text-[18px] text-[#FAF8F3]/90 leading-relaxed">
                   Be part of a smarter, healthier and more connected pet care ecosystem. From everyday care to advanced treatment, all in one intelligent platform.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <button
                     onClick={() => handleOpenDemoModal('parent')}
-                    className="inline-flex items-center gap-2.5 bg-[#D99A78] hover:bg-[#C87F59] text-[#173F35] font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg shadow-black/20 transition-all active:scale-95"
+                    className="inline-flex items-center gap-2.5 bg-[#D99A78] hover:bg-[#C87F59] text-[#173F35] font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg shadow-black/25 hover:shadow-xl transition-all active:scale-95"
                   >
-                    <span>Book a Demo →</span>
+                    <span>Book a Demo</span>
                     <ArrowRight className="w-4 h-4 text-[#173F35]" />
                   </button>
                   <button
                     onClick={() => {
                       document.getElementById('ai-features')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-[#F6F2E9] font-bold text-sm sm:text-base px-6 py-3.5 rounded-full border border-white/20 transition-all active:scale-95"
+                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-[#FAF8F3] hover:text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-full border border-white/20 hover:border-white/40 transition-all active:scale-95"
                   >
                     <span>Learn More</span>
                   </button>
